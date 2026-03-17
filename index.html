@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>拾花集 - 岁时花笺</title>
+    <style>
+        /* 视觉风格：宣纸纹理与传统色 */
+        body { background: #fdfaf5; font-family: "KaiTi", serif; color: #5e5a55; margin: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+        #app { flex: 1; position: relative; padding: 20px; }
+        
+        /* 交互动效：轻抚呼吸感 */
+        .card { background: rgba(255,255,255,0.7); border-radius: 15px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: 0.5s ease; border: 1px solid #e0ddd5; }
+        
+        /* 拾花本：神秘轮廓 */
+        .silhouette { filter: brightness(0) opacity(0.3); transition: 0.3s; }
+        .unlocked { filter: none; }
+        
+        nav { display: flex; justify-content: space-around; background: #f5f3ef; padding: 15px; border-top: 1px solid #e0ddd5; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <!-- 阳台模块 -->
+    <div id="balcony" class="page">
+        <h2>我的阳台 (<span id="season">春</span>)</h2>
+        <div id="flower-bed" class="card"></div>
+    </div>
+
+    <!-- 拾花本 -->
+    <div id="gallery" class="page hidden">
+        <h2>拾花本</h2>
+        <div id="collection-grid" style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 10px;"></div>
+    </div>
+</div>
+
+<nav>
+    <button onclick="showPage('balcony')">阳台</button>
+    <button onclick="showPage('gallery')">拾花本</button>
+    <button onclick="alert('花友交流：盲盒碎片交换已开启')">交换</button>
+</nav>
+
+<script>
+    // 1. 核心数据结构
+    const flowers = [
+        { id: 1, name: "牡丹", poem: "唯有牡丹真国色", habit: "喜光，忌积水", status: "locked" },
+        { id: 2, name: "兰花", poem: "幽兰在幽谷", habit: "半阴，需常通风", status: "locked" }
+    ];
+
+    // 2. 初始化逻辑
+    function init() {
+        renderGallery();
+        checkWeather();
+    }
+
+    // 3. 拾花本：神秘轮廓逻辑
+    function renderGallery() {
+        const grid = document.getElementById('collection-grid');
+        flowers.forEach(f => {
+            const div = document.createElement('div');
+            div.className = `card ${f.status === 'locked' ? 'silhouette' : ''}`;
+            div.innerHTML = `<h3>${f.name}</h3><p>${f.status === 'locked' ? '???' : f.poem}</p>`;
+            grid.appendChild(div);
+        });
+    }
+
+    // 4. 天气与花灵预警
+    function checkWeather() {
+        const weather = "typhoon"; // 模拟接入API
+        if(weather === "typhoon") {
+            setTimeout(() => {
+                alert("【花灵】：主人，今夜风雨大，快将花儿搬回屋中吧！");
+            }, 1000);
+        }
+    }
+
+    function showPage(id) {
+        document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+        document.getElementById(id).classList.remove('hidden');
+    }
+
+    init();
+</script>
+</body>
+</html>
